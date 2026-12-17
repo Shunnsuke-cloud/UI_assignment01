@@ -10,20 +10,20 @@
   <meta property="og:description" content="コードを書く、その先へ。占部駿祐のポートフォリオ。">
   <meta name="twitter:card" content="summary">
   <title>Shunsuke Urabe | BEYOND THE CODE.</title>
+  <link rel="icon" type="image/png" href="assets/images/shun-logo.png">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations.css">
   <script src="js/main.js" defer></script>
   <script src="js/opening.js" defer></script>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">本文へスキップ</a>
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
 
-  <header class="site-header" id="top">
+  <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="#top" aria-label="Shunsuke Urabe - Home">
-        <img class="brand-image" data-asset-key="logo" width="48" height="48" alt="">
-        <span class="brand-wordmark" aria-hidden="true">SHUN<span>.</span></span>
+        <img class="brand-image" src="assets/images/shun-logo.png" width="56" height="56" alt="" fetchpriority="high">
       </a>
       <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-controls="primary-navigation" aria-expanded="false">
         <span></span><span></span>
@@ -37,8 +37,8 @@
     </div>
   </header>
 
-  <main id="main">
-    <section class="hero" id="home" aria-labelledby="hero-title">
+  <main id="main" tabindex="-1">
+    <section class="hero" id="home" aria-labelledby="hero-title" tabindex="-1">
       <div class="hero-lines" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="hero-inner content-width">
         <p class="eyebrow hero-eyebrow">SHUNSUKE URABE <span>/</span> PORTFOLIO</p>
@@ -53,7 +53,7 @@
       <a class="scroll-cue" href="#about" aria-label="Aboutセクションへスクロール"><span></span>SCROLL</a>
     </section>
 
-    <section class="about section-light" id="about" aria-labelledby="about-title">
+    <section class="about section-light" id="about" aria-labelledby="about-title" tabindex="-1">
       <div class="content-width about-inner">
         <p class="section-kicker" data-reveal>01 / ABOUT</p>
         <div class="about-heading" data-reveal>
@@ -85,7 +85,7 @@
       </div>
     </section>
 
-    <section class="projects" id="projects" aria-labelledby="projects-title">
+    <section class="projects" id="projects" aria-labelledby="projects-title" tabindex="-1">
       <div class="content-width projects-heading">
         <p class="section-kicker" data-reveal>02 / SELECTED WORK</p>
         <div class="projects-title-row" data-reveal>
@@ -104,12 +104,12 @@
             <p class="project-description">業務情報の整理や引き継ぎにおける課題を解決するために制作したWebアプリケーションです。情報の共有と業務の継続性を意識して、企画・設計・開発を行いました。</p>
             <div class="project-actions">
               <a class="button button-blue" href="https://intelli-flow-pi.vercel.app" target="_blank" rel="noopener noreferrer">LIVE DEMO <span aria-hidden="true">↗</span></a>
-              <span class="button button-outline is-unavailable" aria-disabled="true">GITHUB <span aria-hidden="true">—</span></span>
+              <a class="button button-outline" href="https://github.com/Shunnsuke-cloud/IntelliFlow" target="_blank" rel="noopener noreferrer">GITHUB <span aria-hidden="true">↗</span></a>
             </div>
           </div>
           <figure class="project-visual intelliflow-visual" data-reveal aria-label="IntelliFlowの画面プレビュー。実際のスクリーンショットではなく差し替え用の仮表示です">
             <div class="dashboard-preview" aria-hidden="true">
-              <img class="optional-project-image" data-asset-key="intelliflow" width="1400" height="900" alt="IntelliFlowのアプリケーション画面">
+              <img class="optional-project-image" data-asset-key="intelliflow" width="1400" height="900" alt="IntelliFlowのアプリケーション画面" loading="lazy">
               <div class="dashboard-sidebar"><span class="preview-brand">IF</span><i></i><i></i><i></i><i></i></div>
               <div class="dashboard-content">
                 <div class="dashboard-top"><span>Overview</span><span class="preview-avatar">SU</span></div>
@@ -162,7 +162,7 @@
       </article>
     </section>
 
-    <section class="contact section-light" id="contact" aria-labelledby="contact-title">
+    <section class="contact section-light" id="contact" aria-labelledby="contact-title" tabindex="-1">
       <div class="content-width contact-inner">
         <div class="contact-copy" data-reveal>
           <p class="section-kicker">03 / CONTACT</p>
@@ -185,5 +185,12 @@
       <a href="#top">BACK TO TOP <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
+  <template id="opening-template">
+    <div class="opening-overlay" aria-hidden="true">
+      <span class="slash-trail"></span>
+      <span class="slash-glow"></span>
+      <span class="slash-core"></span>
+    </div>
+  </template>
 </body>
 </html>

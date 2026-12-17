@@ -1,6 +1,7 @@
 [data-reveal] { opacity: 1; transform: none; }
 .reveal-enabled [data-reveal] { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
-.reveal-enabled [data-reveal].is-visible { opacity: 1; transform: translate3d(0, 0, 0); }
+.reveal-enabled [data-reveal].is-visible,
+.reveal-enabled [data-reveal]:focus-within { opacity: 1; transform: translate3d(0, 0, 0); }
 .reveal-enabled .principle:nth-child(2) { transition-delay: 100ms; }
 .reveal-enabled .principle:nth-child(3) { transition-delay: 200ms; }
 
@@ -26,10 +27,10 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-.opening-overlay { position: fixed; z-index: 90; inset: 0; display: grid; place-items: center; overflow: hidden; background: #000; opacity: 1; transition: opacity 320ms ease; }
+.opening-overlay { position: fixed; z-index: 90; inset: 0; display: grid; place-items: center; overflow: hidden; background: #000; opacity: 1; transition: opacity 300ms ease; }
 .opening-overlay.is-leaving { opacity: 0; pointer-events: none; }
-.opening-logo { position: relative; z-index: 1; width: min(220px, calc(100vw - 64px)); height: auto; aspect-ratio: 1; object-fit: contain; opacity: 0; animation: opening-logo 1250ms ease both; }
-.slash-trail, .slash-glow, .slash-core { position: absolute; z-index: 2; top: 50%; left: 50%; display: block; width: 130vmax; transform: translate(-160vw, 55vh) rotate(-21deg); animation: blue-slash 560ms cubic-bezier(.45, 0, .2, 1) 650ms both; pointer-events: none; }
+.opening-logo { position: relative; z-index: 1; width: clamp(160px, 28vw, 220px); height: auto; aspect-ratio: 1; object-fit: contain; opacity: 0; animation: opening-logo 1250ms ease both; }
+.slash-trail, .slash-glow, .slash-core { position: absolute; z-index: 2; top: 50%; left: 50%; width: min(84vw, 700px); translate: -50% -50%; animation: blue-slash 560ms cubic-bezier(.45, 0, .2, 1) 580ms both; pointer-events: none; }
 .slash-trail { height: 24px; opacity: .48; background: linear-gradient(90deg, transparent, rgb(0 123 255 / 5%) 22%, rgb(0 123 255 / 78%) 88%, transparent); filter: blur(7px); }
 .slash-glow { height: 10px; opacity: .65; background: linear-gradient(90deg, transparent, rgb(0 212 255 / 18%) 22%, rgb(0 123 255 / 88%) 90%, transparent); filter: blur(3px); }
 .slash-core { height: 2px; background: linear-gradient(90deg, transparent, #087df2 28%, #00d4ff 85%, #f5ffff 96%, transparent); }
@@ -39,8 +40,8 @@
   100% { opacity: 0; transform: scale(1.05); }
 }
 @keyframes blue-slash {
-  from { transform: translate(-160vw, 55vh) rotate(-21deg); }
-  to { transform: translate(60vw, -55vh) rotate(-21deg); }
+  from { transform: translate(-100vw, 42vh) rotate(-21deg); }
+  to { transform: translate(100vw, -42vh) rotate(-21deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {

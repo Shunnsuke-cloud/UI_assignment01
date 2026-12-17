@@ -1,0 +1,50 @@
+[data-reveal] { opacity: 1; transform: none; }
+.reveal-enabled [data-reveal] { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
+.reveal-enabled [data-reveal].is-visible { opacity: 1; transform: translate3d(0, 0, 0); }
+.reveal-enabled .principle:nth-child(2) { transition-delay: 100ms; }
+.reveal-enabled .principle:nth-child(3) { transition-delay: 200ms; }
+
+.hero.is-animated .hero-lines i { animation: lines-arrive 900ms var(--ease-out) both; }
+.hero.is-animated .hero-lines i:nth-child(2) { animation-delay: 80ms; }
+.hero.is-animated .hero-lines i:nth-child(3) { animation-delay: 150ms; }
+.hero.is-animated .hero-eyebrow { animation: hero-fade 600ms 80ms var(--ease-out) both; }
+.hero.is-animated .title-line:first-child > span { animation: title-rise 740ms 160ms var(--ease-out) both; }
+.hero.is-animated .title-line:nth-child(2) > span { animation: title-rise 740ms 280ms var(--ease-out) both; }
+.hero.is-animated .hero-copy { animation: hero-fade 650ms 390ms var(--ease-out) both; }
+.hero.is-animated .hero-cta { animation: hero-fade 650ms 500ms var(--ease-out) both; }
+
+@keyframes lines-arrive {
+  from { opacity: .15; transform: skewX(-29deg) translateX(45px); }
+  to { opacity: 1; transform: skewX(-29deg) translateX(0); }
+}
+@keyframes title-rise {
+  from { transform: translateY(110%); }
+  to { transform: translateY(0); }
+}
+@keyframes hero-fade {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.opening-overlay { position: fixed; z-index: 90; inset: 0; display: grid; place-items: center; overflow: hidden; background: #000; opacity: 1; transition: opacity 320ms ease; }
+.opening-overlay.is-leaving { opacity: 0; pointer-events: none; }
+.opening-logo { position: relative; z-index: 1; width: min(220px, calc(100vw - 64px)); height: auto; aspect-ratio: 1; object-fit: contain; opacity: 0; animation: opening-logo 1250ms ease both; }
+.slash-trail, .slash-glow, .slash-core { position: absolute; z-index: 2; top: 50%; left: 50%; display: block; width: 130vmax; transform: translate(-160vw, 55vh) rotate(-21deg); animation: blue-slash 560ms cubic-bezier(.45, 0, .2, 1) 650ms both; pointer-events: none; }
+.slash-trail { height: 24px; opacity: .48; background: linear-gradient(90deg, transparent, rgb(0 123 255 / 5%) 22%, rgb(0 123 255 / 78%) 88%, transparent); filter: blur(7px); }
+.slash-glow { height: 10px; opacity: .65; background: linear-gradient(90deg, transparent, rgb(0 212 255 / 18%) 22%, rgb(0 123 255 / 88%) 90%, transparent); filter: blur(3px); }
+.slash-core { height: 2px; background: linear-gradient(90deg, transparent, #087df2 28%, #00d4ff 85%, #f5ffff 96%, transparent); }
+@keyframes opening-logo {
+  0% { opacity: 0; transform: scale(.95); }
+  24%, 68% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.05); }
+}
+@keyframes blue-slash {
+  from { transform: translate(-160vw, 55vh) rotate(-21deg); }
+  to { transform: translate(60vw, -55vh) rotate(-21deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .reveal-enabled [data-reveal] { opacity: 1; transform: none; }
+  .opening-overlay { display: none; }
+}
